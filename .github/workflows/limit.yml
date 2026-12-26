@@ -1,0 +1,24 @@
+name: limit
+on: workflow_dispatch
+permissions: {}
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [0, 1, 2, 3, 4, 5, 6, 7]
+        b: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - run: sleep 120
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [0, 1, 2, 3]
+        b: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - run: Start-Sleep -Seconds 120
